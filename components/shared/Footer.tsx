@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, MessageSquareText, Receipt, Lock, Compass } from "lucide-react";
+import Image from "next/image";
+import { Phone, Mail, MapPin, MessageSquareText, Receipt, Lock, Compass, ExternalLink } from "lucide-react";
 
 export default function Footer() {
     return (
@@ -11,6 +12,13 @@ export default function Footer() {
 
                 {/* Branding Section */}
                 <div className="col-span-1 sm:col-span-2 space-y-5">
+                    <Image
+                        src="/logo/ms_shivling.png"
+                        alt="Mahakal Swarn Builder logo"
+                        width={334}
+                        height={188}
+                        className="w-40 md:w-48 h-auto object-contain"
+                    />
                     <h2 className="font-serif text-3xl md:text-4xl text-[#D4AF37] font-black tracking-wide drop-shadow-md">
                         MAHAKAL SWARN <br className="hidden md:block" /> BUILDER
                     </h2>
@@ -53,6 +61,15 @@ export default function Footer() {
                             Pin: 226010
                         </p>
                     </div>
+                    <a
+                        href="https://maps.app.goo.gl/xUkbzFFitEX2njmM7"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-[#D4AF37] hover:text-white transition-colors"
+                    >
+                        <ExternalLink size={14} />
+                        View office location on Google Maps
+                    </a>
                 </div>
 
                 {/* Business Registration */}

@@ -66,7 +66,7 @@ function LoginForm() {
                 <div className="text-center mb-8">
                     <div className="inline-block p-3 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 mb-4 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
                         <img
-                            src="/logo/ms-shivling.png"
+                            src="/logo/ms_shivling.png"
                             alt="Mahakal Swarn Builder"
                             className="h-12 w-auto mx-auto"
                         />
@@ -156,7 +156,7 @@ function LoginForm() {
                 <div className="mt-8 pt-6 border-t border-white/10 text-center">
                     <p className="text-[11px] text-gray-500 flex items-center justify-center gap-1.5">
                         <ShieldCheck size={13} className="text-[#D4AF37]" />
-                        <span>Protected by Multi-Layer Salted Hashing & Next.js Proxy</span>
+                        <span>Mahakal Swarn Builder</span>
                     </p>
                 </div>
             </div>

@@ -24,7 +24,7 @@ export default function Navbar() {
         <nav className={`fixed w-full z-[999] transition-all duration-300 ${isScrolled ? "bg-[#FDFBF7] py-2 md:py-3 shadow-lg border-b border-[#D4AF37]/30" : "bg-black/20 backdrop-blur-sm md:bg-transparent py-4 md:py-6"}`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center">
                 <Link href="/" className="flex items-center gap-2 sm:gap-3 z-50">
-                    <img src="/logo/ms-shivling.png" className="h-10 sm:h-12 md:h-14 w-auto animate-gold-glow" alt="MS Logo" />
+                    <img src="/logo/ms_shivling.png" className="h-12 sm:h-14 md:h-16 w-auto animate-gold-glow" alt="MS Logo" />
                     <div className="flex flex-col justify-center">
                         <span className="font-serif text-lg sm:text-xl md:text-2xl lg:text-3xl font-black tracking-tighter text-pure-gold drop-shadow-md leading-tight">
                             MAHAKAL SWARN

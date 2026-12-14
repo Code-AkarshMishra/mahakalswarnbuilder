@@ -253,7 +253,7 @@ export default function AdminDashboardPage() {
             <header className="sticky top-0 z-40 bg-[#001F3F]/90 backdrop-blur-md border-b-2 border-[#D4AF37]/30 shadow-md">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                        <img src="/logo/ms-shivling.png" alt="MS Logo" className="h-10 w-auto" />
+                        <img src="/logo/ms_shivling.png" alt="MS Logo" className="h-10 w-auto" />
                         <div>
                             <div className="flex items-center gap-2">
                                 <h1 className="font-serif text-lg md:text-xl font-black text-[#D4AF37] tracking-wider leading-none">

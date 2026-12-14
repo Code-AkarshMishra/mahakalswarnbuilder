@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, ExternalLink } from "lucide-react";
 
 export default function Contact() {
     return (
@@ -17,7 +17,18 @@ export default function Contact() {
                             <div className="p-3 bg-premium-goldLight rounded-full text-premium-gold">
                                 <MapPin size={24} />
                             </div>
-                            <p className="text-lg">Gomti Nagar, Viraj Khand - Lucknow</p>
+                            <div>
+                                <p className="text-lg">Gomti Nagar, Viraj Khand - Lucknow</p>
+                                <a
+                                    href="https://maps.app.goo.gl/xUkbzFFitEX2njmM7"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-1.5 mt-1 text-sm text-premium-gold hover:underline"
+                                >
+                                    <ExternalLink size={14} />
+                                    View office location
+                                </a>
+                            </div>
                         </div>
                         <div className="flex gap-4 pt-6">
                             <a href="https://wa.me/918707790653" className="btn-premium flex items-center gap-2">

@@ -3,12 +3,32 @@
 import React, { useState, useEffect } from 'react';
 import { Doughnut } from 'react-chartjs-2';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
-import jsPDF from 'jspdf';
+import jsPDF, { GState } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { DEFAULT_RATES_CONFIG, RatesConfig, getTierMaterialRates } from '@/lib/rates-types';
-import { myLogoBase64 } from '@/lib/logo';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
+
+async function loadLogoDataUrl(): Promise<string> {
+    const response = await fetch("/logo/ms_shivling.png");
+    if (!response.ok) {
+        throw new Error(`Failed to load estimate logo (${response.status}).`);
+    }
+
+    const blob = await response.blob();
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+            if (typeof reader.result !== "string") {
+                reject(new Error("Failed to read estimate logo."));
+                return;
+            }
+            resolve(reader.result);
+        };
+        reader.onerror = () => reject(reader.error ?? new Error("Failed to read estimate logo."));
+        reader.readAsDataURL(blob);
+    });
+}
 
 // Custom Animated Number Component
 const AnimatedNumber = ({ value }: { value: number }) => {
@@ -129,7 +149,16 @@ export default function CostDashboard() {
     const company = ratesConfig.companyInfo || DEFAULT_RATES_CONFIG.companyInfo;
 
     // Professional PDF Generator
-    const generatePDF = () => {
+    const generatePDF = async () => {
+        let logoDataUrl: string;
+        try {
+            logoDataUrl = await loadLogoDataUrl();
+        } catch (error) {
+            console.error("Estimate PDF logo loading failed:", error);
+            window.alert("Unable to load the logo. Please try generating the estimate again.");
+            return;
+        }
+
         const doc = new jsPDF();
         const pageWidth = doc.internal.pageSize.width;
         const pageHeight = doc.internal.pageSize.height;
@@ -143,11 +172,7 @@ export default function CostDashboard() {
         doc.setFillColor(...goldAccent);
         doc.rect(0, 48, pageWidth, 2.5, 'F');
 
-        try {
-            doc.addImage(myLogoBase64, "PNG", 14, 12, 40, 22);
-        } catch (e) {
-            console.error("Logo render error:", e);
-        }
+        doc.addImage(logoDataUrl, "PNG", 14, 12, 40, 22);
 
         doc.setTextColor(212, 175, 55);
         doc.setFont("helvetica", "bold");
@@ -275,6 +300,19 @@ export default function CostDashboard() {
         const pageCount = (doc as any).internal.getNumberOfPages();
         for (let i = 1; i <= pageCount; i++) {
             doc.setPage(i);
+
+            const watermarkWidth = 118;
+            const watermarkHeight = watermarkWidth * (941 / 1672);
+            doc.setGState(new GState({ opacity: 0.08 }));
+            doc.addImage(
+                logoDataUrl,
+                "PNG",
+                (pageWidth - watermarkWidth) / 2,
+                (pageHeight - watermarkHeight) / 2,
+                watermarkWidth,
+                watermarkHeight
+            );
+            doc.setGState(new GState({ opacity: 1 }));
 
             const sigY = pageHeight - 55;
             const sigX = pageWidth - 76;

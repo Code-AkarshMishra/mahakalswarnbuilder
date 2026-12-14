@@ -45,9 +45,9 @@ export default function Preloader() {
                             initial={{ scale: 0.8, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             transition={{ duration: 0.6 }}
-                            src="/logo/ms-shivling.png"
+                            src="/logo/ms_shivling.png"
                             alt="Mahakal Swarn"
-                            className="h-24 mb-6 drop-shadow-[0_0_15px_rgba(212,175,55,0.4)]"
+                            className="h-32 md:h-40 w-auto max-w-full mb-6 drop-shadow-[0_0_15px_rgba(212,175,55,0.4)]"
                         />
 
                         {/* 2. TEXT: MAHAKAL SWARN BUILDER */}

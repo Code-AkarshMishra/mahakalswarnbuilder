@@ -39,7 +39,7 @@ export default function SitemapPage() {
                     </Link>
                     <div className="flex items-center gap-3">
                         <img
-                            src="/logo/ms-shivling.png"
+                            src="/logo/ms_shivling.png"
                             alt="Mahakal Swarn Builder Logo"
                             className="h-9 w-auto"
                         />
@@ -189,7 +189,18 @@ export default function SitemapPage() {
                     <div className="space-y-3 text-xs sm:text-sm text-gray-300">
                         <div className="flex items-start gap-2">
                             <MapPin size={16} className="text-[#D4AF37] flex-shrink-0 mt-1" />
-                            <span>Vibhuti Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226010</span>
+                            <div>
+                                <span>Vibhuti Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226010</span>
+                                <a
+                                    href="https://maps.app.goo.gl/xUkbzFFitEX2njmM7"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="flex items-center gap-1 mt-1 text-[#D4AF37] hover:underline"
+                                >
+                                    <ExternalLink size={12} />
+                                    View office location
+                                </a>
+                            </div>
                         </div>
                         <div className="flex items-center gap-2">
                             <Phone size={16} className="text-[#D4AF37] flex-shrink-0" />

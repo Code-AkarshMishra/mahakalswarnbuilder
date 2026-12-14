@@ -177,6 +177,7 @@ export default function MahakalLuxuryShowcase() {
                                         src={item.image}
                                         alt={item.title}
                                         fill
+                                        sizes="(max-width: 768px) 100vw, 50vw"
                                         className="object-cover group-hover:scale-105 transition duration-700"
                                     />
 
@@ -230,6 +231,7 @@ export default function MahakalLuxuryShowcase() {
                                         src={item.image}
                                         alt={item.title}
                                         fill
+                                        sizes="(max-width: 768px) 100vw, 33vw"
                                         className="object-cover group-hover:scale-110 transition duration-700"
                                     />
 

@@ -1,7 +1,7 @@
 {
-  "basicRatePerSqFt": 1850,
-  "moderateRatePerSqFt": 1985,
-  "advanceRatePerSqFt": 2150,
+  "basicRatePerSqFt": 1700,
+  "moderateRatePerSqFt": 1900,
+  "advanceRatePerSqFt": 2200,
   "materials": [
     {
       "resource": "Cement",
@@ -59,32 +59,32 @@
   "timeline": [
     {
       "phase": "Home Design & Approval",
-      "days": 46,
+      "days": 20,
       "color": "bg-yellow-400"
     },
     {
       "phase": "Excavation",
-      "days": 14,
+      "days": 15,
       "color": "bg-green-600"
     },
     {
       "phase": "Footing & Foundation",
-      "days": 41,
+      "days": 30,
       "color": "bg-black"
     },
     {
       "phase": "RCC Work - Slabs",
-      "days": 17,
+      "days": 15,
       "color": "bg-blue-600"
     },
     {
       "phase": "Roof Slab",
-      "days": 37,
+      "days": 25,
       "color": "bg-red-600"
     },
     {
       "phase": "Brickwork & Plaster",
-      "days": 8,
+      "days": 15,
       "color": "bg-pink-300"
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "phase": "Electric Wiring",
-      "days": 14,
+      "days": 10,
       "color": "bg-yellow-500"
     },
     {
@@ -140,6 +140,6 @@
     "gstin": "09CXUPT7007D1ZY",
     "website": "www.mahakalswarnbuilder.in"
   },
-  "lastUpdated": "2026-09-14T18:36:51.943Z",
+  "lastUpdated": "2026-10-20T16:02:09.217Z",
   "updatedBy": "admin"
 }
